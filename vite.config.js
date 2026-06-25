@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import {hydrogen} from '@shopify/hydrogen/vite';
 import {oxygen} from '@shopify/mini-oxygen/vite';
@@ -6,6 +7,13 @@ import {reactRouter} from '@react-router/dev/vite';
 export default defineConfig({
   plugins: [hydrogen(), oxygen(), reactRouter()],
   resolve: {
+    // Explicit alias for `~/` → `app/`. `resolve.tsconfigPaths` reads the
+    // `~/*` mapping from jsconfig.json, but that resolution isn't being applied
+    // by the current Vite/Rolldown resolver, so every `~/...` import fails
+    // (favicon.svg is just the first one in app/root.jsx). Register it here.
+    alias: {
+      '~': fileURLToPath(new URL('./app', import.meta.url)),
+    },
     tsconfigPaths: true,
   },
   build: {
