@@ -31,13 +31,15 @@ Hydrogen skeleton + generated routes + tooling. (commits `d626ce4`–`cf2740a`)
 ### Phase 1 — AI/docs foundation  🚧 in progress — [D4PRO-62](https://linear.app/design4pro/issue/D4PRO-62/base-setup)
 Establish the documentation baseline so every subsequent change has a reference:
 - [x] `CLAUDE.md` — how to work in the repo (stack, rules, conventions, commands).
-- [x] `DESIGN.md` — as-built architecture of the current scaffold.
+- [x] `ARCHITECTURE.md` — as-built system architecture of the current scaffold.
+- [x] `DESIGN.md` — visual design-system baseline in `google-labs-code/design.md` format
+      (tokens; the real system lands with D4PRO-63).
 - [x] `PLAN.md` — this document.
 - [ ] `.env.example` documenting required environment variables.
 - [ ] Wire the store: confirm Storefront API credentials, link a real shop
       (`PUBLIC_STORE_DOMAIN`, tokens), verify `npm run dev` renders live product data.
 
-**Exit criteria:** a new contributor (human or AI) can clone, read the three docs, run
+**Exit criteria:** a new contributor (human or AI) can clone, read the four docs, run
 the dev server, and understand both the current architecture and the direction.
 
 ### Phase 2 — Carhartt WIP clone  ⏭️ next — [D4PRO-63](https://linear.app/design4pro/issue/D4PRO-63/clone-httpswwwcarhartt-w-ipcom)
