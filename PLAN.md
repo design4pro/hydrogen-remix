@@ -1,81 +1,89 @@
 # PLAN.md
 
-Roadmap for taking `hydrogen-remix` from a scaffolded Hydrogen Skeleton to a production storefront.
-For architecture & dev conventions see [CLAUDE.md](./CLAUDE.md); for the visual design system see [DESIGN.md](./DESIGN.md).
+Project plan and roadmap for the **hydrogen-remix** storefront (team **design4pro**).
+This is a living document — update it as scope and priorities change.
 
-> **This is a living document.** It reflects a sensible default path for a Hydrogen storefront, not a committed product spec. Refine phases/scope with product & design input, then keep the status column current as work lands.
+> Linear project: **Hydrogen Remix** · Tracking issue for this plan: [D4PRO-62](https://linear.app/design4pro/issue/D4PRO-62/base-setup)
 
-## Status legend
-- `[x]` done · `[~]` in progress · `[ ]` not started
+## Goal
 
----
+Build the **design4pro** headless storefront on **Shopify Hydrogen + React Router v7**,
+deployed to **Shopify Oxygen**. Start from the official Hydrogen skeleton and evolve it
+into a production storefront whose **information architecture and visual design mirror
+[carhartt-wip.com](https://www.carhartt-wip.com/)**.
 
-## Phase 0 — Foundation ✅
-The base Hydrogen skeleton, scaffolded and project-named.
+## Current state (as of 2026-06-26)
 
-- [x] Scaffold Hydrogen (React Router v7) skeleton template
-- [x] Rename project to `hydrogen-remix`
-- [x] Generate core routes (products, collections, cart, search, account, content)
-- [x] Fix `~/` path alias resolution in Vite config
-- [x] AI project setup: [CLAUDE.md](./CLAUDE.md), [DESIGN.md](./DESIGN.md), [PLAN.md](./PLAN.md) *(this issue: D4PRO-62)*
+- ✅ Scaffolded from the Hydrogen skeleton template (commit `d626ce4` onward).
+- ✅ Core storefront routes generated: home, products, collections, cart, search,
+  pages, blogs, policies, sitemap/robots, plus the full `account.*` (Customer Account
+  API) section.
+- ✅ Project renamed to `hydrogen-remix`; Vite `~/` alias fixed (`cf2740a`).
+- ✅ Stack pinned: Hydrogen `2026.4.3`, React Router `7.16.0`, React `18`, Vite `8`.
+- ⏳ No visual design system yet — UI is still the unstyled skeleton.
+- ⏳ No tests; no `.env.example`; no CI/deploy pipeline configured.
 
-## Phase 1 — Environment & store connection
-Wire the storefront to a real Shopify store so the mock-shop notice disappears.
+## Roadmap
 
-- [ ] Create/select the Shopify store + a Storefront API channel & token
-- [ ] Configure Oxygen env vars (`SESSION_SECRET`, `PUBLIC_STORE_DOMAIN`, `PUBLIC_STOREFRONT_API_TOKEN`, `PUBLIC_CHECKOUT_DOMAIN`, `PUBLIC_STOREFRONT_ID`)
-- [ ] Validate cart, checkout redirect, and Customer Account API login against the live store
-- [ ] Add a `.env.example` (no secrets) and document local `shopify hydrogen dev` setup
-- [ ] Set up `main-menu` and `footer` menu handles the root loaders expect
+### Phase 0 — Scaffold  ✅ done
+Hydrogen skeleton + generated routes + tooling. (commits `d626ce4`–`cf2740a`)
 
-## Phase 2 — Visual identity & theming
-Replace skeleton styling with the brand's design system.
+### Phase 1 — AI/docs foundation  🚧 in progress — [D4PRO-62](https://linear.app/design4pro/issue/D4PRO-62/base-setup)
+Establish the documentation baseline so every subsequent change has a reference:
+- [x] `CLAUDE.md` — how to work in the repo (stack, rules, conventions, commands).
+- [x] `ARCHITECTURE.md` — as-built system architecture of the current scaffold.
+- [x] `DESIGN.md` — visual design-system baseline in `google-labs-code/design.md` format
+      (tokens; the real system lands with D4PRO-63).
+- [x] `PLAN.md` — this document.
+- [ ] `.env.example` documenting required environment variables.
+- [ ] Wire the store: confirm Storefront API credentials, link a real shop
+      (`PUBLIC_STORE_DOMAIN`, tokens), verify `npm run dev` renders live product data.
 
-- [ ] Define tokens (color, type scale, spacing, radius) in `app/styles/`
-- [ ] Apply brand styling to Header, Footer, PageLayout, and the cart drawer (`Aside.jsx`)
-- [ ] Brand the home page hero / featured collection
-- [ ] Favicon, OG/social images, fonts, `lang`/`dir` in `root.jsx`
-- [ ] Responsive pass across all routes (mobile-first)
+**Exit criteria:** a new contributor (human or AI) can clone, read the four docs, run
+the dev server, and understand both the current architecture and the direction.
 
-## Phase 3 — Core commerce UX
-Make the shopping flows feel finished.
+### Phase 2 — Carhartt WIP clone  ⏭️ next — [D4PRO-63](https://linear.app/design4pro/issue/D4PRO-63/clone-httpswwwcarhartt-w-ipcom)
+Reproduce the **structure and design** of carhartt-wip.com on top of this Hydrogen base.
+D4PRO-63 will **update `DESIGN.md` and refine `PLAN.md`** with the concrete breakdown.
+Anticipated work:
+- Audit carhartt-wip.com: IA (navigation, collection/product page layouts, search, cart,
+  account), visual language (typography, color, spacing, imagery), and interaction patterns.
+- Define a design system / component library (tokens, typography, layout primitives).
+- Rebuild `Header`/`Footer`/`PageLayout` and key templates (home, collection, product,
+  cart, search) to match.
+- Preserve Hydrogen data patterns (loaders, Storefront API, codegen) — change the
+  presentation layer, not the data layer.
 
-- [ ] Product page: variant selection, galleries, SEO variant URLs (already partially built in `ProductForm.jsx`)
-- [ ] Collection listing + filtering/sorting
-- [ ] Cart drawer + `/cart` page parity (line edits, discounts, gift cards)
-- [ ] Predictive + full search results (`guides/predictiveSearch`, `guides/search`)
-- [ ] Customer account flows: orders, addresses, profile (routes exist; verify UX)
-- [ ] Content: blogs, pages, policies
+### Phase 3 — Production hardening  🔜
+- Performance budgets & Core Web Vitals (deferred loaders and `shouldRevalidate` are
+  already in place; add measurement).
+- SEO: meta tags, structured data, sitemap already scaffolded — extend.
+- Accessibility audit.
+- Customer Account API local-dev setup (public domain) and checkout domain.
+- Tests (framework TBD — see `CLAUDE.md` → Testing).
+- CI + Oxygen deployment pipeline.
 
-## Phase 4 — Performance & SEO
-Production-grade speed and discoverability.
+## Decisions log
 
-- [ ] Audit cache strategies per loader (`CacheLong/Short/None`) and subrequest batching
-- [ ] Image sizing/`sizes`, preconnect/lazy-load (already preconnects to `cdn.shopify.com`, `shop.app`)
-- [ ] Streaming: ensure all below-the-fold data is deferred + gracefully degrades
-- [ ] Sitemap (`/sitemap.xml`, `sitemap.$type.$page[.xml]`) + `/robots.txt` validated
-- [ ] Meta tags, canonical URLs, structured data (product/article JSON-LD)
-- [ ] Core Web Vitals pass on the critical paths (home, PDP, collection)
+- **Hydrogen + React Router v7 over Remix.** Project follows Hydrogen's current
+  React Router integration; never use `@remix-run/*` or `react-router-dom` imports.
+- **JavaScript + JSDoc over TypeScript.** Matches the skeleton; types arrive via codegen
+  `.d.ts`. Revisit if type coverage becomes a burden.
+- **Visual target = Carhartt WIP.** Establishes the design north star (Phase 2).
 
-## Phase 5 — Analytics & marketing
-- [ ] Connect Hydrogen `Analytics` provider to the intended analytics/GTM
-- [ ] Web pixels / server-side events for key flows (view, add-to-cart, checkout, purchase)
-- [ ] Email capture / newsletter integration
-- [ ] Market/localization strategy decision (keep EN/US or adopt multi-market — see `i18n` in `context.js`)
+## Open questions
 
-## Phase 6 — Hardening, CI & deploy
-- [ ] Set up CI: `npm run lint`, `npm run build`, type/codegen checks on PRs
-- [ ] Add a test strategy (e.g. Playwright smoke for key flows, Vitest for `lib/`)
-- [ ] Error/edge states: 404 layout, out-of-stock, empty cart/collection, API errors
-- [ ] CSP review (we already set `assetsInlineLimit: 0` to allow a strict CSP)
-- [ ] Oxygen production deploy + custom domain, secrets rotation, monitoring
+1. Is there a live Shopify store / Storefront API token for design4pro, or a dev shop?
+2. Should the clone be pixel-faithful to Carhartt WIP, or Carhartt-WIP-*inspired* with
+   design4pro branding? (Decide at the start of Phase 2.)
+3. Branding assets (logo, fonts, color palette, imagery) for design4pro — where do they
+   live, and how much carries over from Carhartt WIP?
+4. Multi-locale/multi-currency scope — single `EN/US` for now (see `DESIGN.md`); expand later?
+5. Testing framework preference (Vitest? Playwright for the storefront?) — none set yet.
 
-## Cross-cutting
-- [ ] Decide on a branch/PR workflow and link Linear issues to branches/PRs
-- [ ] Decide Tailwind vs. plain CSS vs. CSS Modules before Phase 2 lands (currently plain CSS)
-- [ ] Decide TypeScript migration (JSDoc today) — yes/no/when
+## How to update this plan
 
----
-
-### Suggested near-term ordering
-Phase 1 (real store) → Phase 2 (theming) → Phase 3 (commerce UX) in parallel with Phase 4 (perf/SEO). Phases 5–6 once the store is shoppable end-to-end.
+- Add a `## Decisions log` entry whenever an architectural or scope call is made.
+- Move items between phases as priorities shift; keep checkboxes honest.
+- Phase 2 ([D4PRO-63](https://linear.app/design4pro/issue/D4PRO-63)) is expected to
+  rewrite the Phase 2 and Phase 3 sections with concrete, audited tasks.
